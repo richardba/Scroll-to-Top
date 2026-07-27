@@ -1,23 +1,46 @@
-<script>$(document).ready(function($){
-$(function(){
-$(window).scroll(function(){
-if ($(this).scrollTop() > 100){
-$('.move-up').fadeIn();
-} else {
-$('.move-up').fadeOut();
-}
-});
-$('.move-up button').click(function(){
-$('body,html').animate({
-scrollTop: 0
-}, 800);
-return false;
-});
-});
-});</script>
-
-<form class="move-up" action="#up">
-<button>
-<svg class="fa d-icon d-icon-chevron-up svg-icon svg-node" aria-hidden="true"><use xlink:href="#chevron-up"></use></svg>
-</button>
+<form class="move-up" action="#up" aria-label="Scroll to top">
+  <button type="submit" aria-label="Scroll to top">
+    <svg
+      class="fa d-icon d-icon-chevron-up svg-icon svg-node"
+      aria-hidden="true"
+    >
+      <use href="#chevron-up"></use>
+    </svg>
+  </button>
 </form>
+
+<script>
+  (() => {
+    const selector = ".move-up";
+
+    function updateMoveUpVisibility() {
+      document.querySelectorAll(selector).forEach((element) => {
+        element.classList.toggle("is-visible", window.scrollY > 100);
+      });
+    }
+
+    // Prevent duplicate listeners if Discourse evaluates this more than once.
+    if (!window.__moveUpInitialized) {
+      window.__moveUpInitialized = true;
+
+      window.addEventListener("scroll", updateMoveUpVisibility, {
+        passive: true,
+      });
+
+      document.addEventListener("submit", (event) => {
+        if (!event.target.matches(selector)) {
+          return;
+        }
+
+        event.preventDefault();
+
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      });
+    }
+
+    requestAnimationFrame(updateMoveUpVisibility);
+  })();
+</script>
