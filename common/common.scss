@@ -1,10 +1,26 @@
 .move-up {
-    position: fixed;
-    z-index:399;
-    display: none;
-    color: $secondary;
-}
-.move-up button {
-    border:none;
+  position: fixed;
+  z-index: 399;
+  color: $secondary;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease;
+
+  &.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  button {
+    border: none;
     background: $quaternary;
+    color: inherit;
+    cursor: pointer;
+  }
 }
